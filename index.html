@@ -1,0 +1,1690 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D & R Cycle Store | Premium Bicycles in Chittoor , Andhra Pradesh </title>
+  <!-- Google Fonts: Bebas Neue, DM Sans, and Caveat (for hand-written skeuo sticky notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Caveat:wght@700&display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cobalt: '#0057FF',
+            coral: '#FF4D4D',
+            lime: '#39FF14',
+            amber: '#FFC400',
+            navy: '#0A0F2C',
+          },
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            heading: ['"Bebas Neue"', 'sans-serif'],
+            handwriting: ['"Caveat"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Custom Skeuomorphic & 3D CSS Styles -->
+  <style>
+    /* Base Style Reset */
+    body {
+      font-family: "DM Sans", sans-serif;
+      background-color: #f8fafc;
+      color: #0d1527;
+      overflow-x: hidden;
+    }
+
+    /* --- SKEUOMORPHISM & MATERIAL EFFECTS --- */
+
+    /* Brushed Metal Navbar */
+    .brushed-metal {
+      background: linear-gradient(90deg,
+          #151c2d 0%,
+          #1e2942 25%,
+          #111622 50%,
+          #1e2942 75%,
+          #151c2d 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+        0 4px 15px rgba(0, 0, 0, 0.35);
+      border-bottom: 2px solid #283756;
+      position: relative;
+    }
+
+    .brushed-metal::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(90deg,
+          rgba(255, 255, 255, 0) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          rgba(255, 255, 255, 0) 2px);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Embossed Buttons */
+    .btn-skeuo-primary {
+      background: linear-gradient(180deg, #ff6b6b 0%, #ff4d4d 100%);
+      border: 1px solid #d62c2c;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow:
+        0 4px 10px rgba(255, 77, 77, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .btn-skeuo-primary:hover {
+      transform: scale(1.05);
+      box-shadow:
+        0 6px 15px rgba(255, 77, 77, 0.5),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-skeuo-primary:active {
+      transform: scale(0.97);
+      background: linear-gradient(180deg, #d62c2c 0%, #ff4d4d 100%);
+      box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.35),
+        0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Glossy Badges & Stickers */
+    .glossy-sticker {
+      background: radial-gradient(circle at 35% 35%, #ff4d4d 0%, #e60000 60%, #990000 100%);
+      color: white;
+      font-family: 'Bebas Neue', sans-serif;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      transform: rotate(-8deg);
+      box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glossy-sticker::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 250%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.45) 42%, rgba(255, 255, 255, 0) 50%);
+      animation: sticker-shine 5s infinite linear;
+    }
+
+    @keyframes sticker-shine {
+      0% {
+        transform: translateX(-100%) rotate(0deg);
+      }
+
+      60%,
+      100% {
+        transform: translateX(100%) rotate(0deg);
+      }
+    }
+
+    /* Stitched Border Cards */
+    .card-stitched {
+      position: relative;
+      border-radius: 16px;
+      background: white;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.05),
+        0 10px 15px -3px rgba(10, 15, 44, 0.04),
+        0 20px 30px rgba(10, 15, 44, 0.06);
+    }
+
+    .card-stitched::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      border: 1.5px dashed var(--accent-stroke, #0057FF);
+      border-radius: 12px;
+      pointer-events: none;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    .card-stitched:hover::before {
+      opacity: 0.95;
+    }
+
+    /* Curled Sticky Note */
+    .sticky-note {
+      background: #fff89d;
+      background: linear-gradient(135deg, #fffbc7 0%, #fff475 100%);
+      border-radius: 2px;
+      box-shadow:
+        2px 4px 6px rgba(0, 0, 0, 0.04),
+        1px 8px 16px rgba(0, 0, 0, 0.09);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .sticky-note::after {
+      content: "";
+      position: absolute;
+      width: 90%;
+      height: 12px;
+      right: 4px;
+      bottom: 4px;
+      background: rgba(0, 0, 0, 0.15);
+      box-shadow: 0 10px 12px rgba(0, 0, 0, 0.28);
+      transform: rotate(3deg) skew(8deg);
+      z-index: -1;
+    }
+
+    /* Skeuomorphic clear tape on note */
+    .tape-graphic {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 80px;
+      height: 22px;
+      background: rgba(255, 255, 240, 0.45);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      border-left: 2px dashed rgba(0, 0, 0, 0.06);
+      border-right: 2px dashed rgba(0, 0, 0, 0.06);
+      backdrop-filter: blur(1.5px);
+      pointer-events: none;
+    }
+
+    /* Pebbled Leather Texture */
+    .bg-leather {
+      background-color: #0b1122;
+      /* Custom Pebbled texture design */
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        radial-gradient(circle at 0 100%, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 6px 6px;
+      box-shadow:
+        inset 0 0 45px rgba(0, 0, 0, 0.95),
+        0 15px 35px rgba(0, 0, 0, 0.6);
+      border: 1px solid #1c273e;
+      border-radius: 20px;
+    }
+
+    /* Map Grid Tech Placeholder */
+    .map-grid-placeholder {
+      background-color: #121829;
+      background-image:
+        linear-gradient(rgba(0, 87, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 87, 255, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid rgba(0, 87, 255, 0.25);
+      box-shadow: inset 0 0 20px rgba(0, 87, 255, 0.15);
+    }
+
+    /* Out of Stock Sold Out Banner */
+    .ribbon-sold-out {
+      font-family: 'Bebas Neue', sans-serif;
+      color: white;
+      text-align: center;
+      transform: rotate(45deg);
+      position: relative;
+      padding: 4px 0;
+      left: -3px;
+      top: 14px;
+      width: 110px;
+      background: linear-gradient(180deg, #ff4c4c 0%, #cc0000 100%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.4);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    /* --- Premium Hover Animation (Apple-like) --- */
+    .tilt-container {
+      perspective: 1000px;
+    }
+
+    .tilt-card {
+      will-change: transform, box-shadow;
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .tilt-card:hover {
+      transform: translateY(-8px) scale(1.025);
+      box-shadow:
+        0 25px 50px -12px rgba(10, 15, 44, 0.15),
+        0 12px 24px -8px rgba(10, 15, 44, 0.08);
+    }
+    
+    .bg-leather {
+      will-change: transform;
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    
+    .bg-leather:hover {
+      transform: translateY(-8px) scale(1.025);
+      box-shadow: 0 30px 45px rgba(10, 15, 44, 0.22), 0 10px 20px rgba(10, 15, 44, 0.12);
+    }
+
+    /* Modal & Cart Backdrop */
+    .backdrop-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 15, 44, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .backdrop-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Apple-style Zoom & Fade Modal */
+    .product-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -45%) scale(0.95);
+      z-index: 51;
+      width: calc(100% - 2rem);
+      max-width: 850px;
+      height: auto;
+      max-height: 90vh;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 30px 60px -15px rgba(10, 15, 44, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: 
+        transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .product-modal {
+        flex-direction: row;
+        height: 580px;
+      }
+    }
+
+    .product-modal.active {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Cart Drawer Slide */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      z-index: 52;
+      box-shadow: -10px 0 30px rgba(10, 15, 44, 0.15);
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.active {
+      transform: translateX(0);
+    }
+
+    /* Navbar Smooth Shrink */
+    .nav-shrink {
+      padding-top: 0.5rem !important;
+      padding-bottom: 0.5rem !important;
+      border-bottom-width: 3px !important;
+      border-bottom-color: #0057FF !important;
+    }
+
+    /* --- FLOATING ANIMATED HERO ELEMENTS --- */
+    @keyframes float-slow {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+      }
+
+      33% {
+        transform: translate(30px, -45px) scale(1.15);
+      }
+
+      66% {
+        transform: translate(-25px, 20px) scale(0.9);
+      }
+
+      100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+    }
+
+    @keyframes float-medium {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+      }
+
+      50% {
+        transform: translate(-40px, 35px) scale(0.85);
+      }
+
+      100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+    }
+
+    @keyframes float-fast {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+      }
+
+      50% {
+        transform: translate(45px, 50px) scale(1.1);
+      }
+
+      100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+    }
+
+    .anim-float-1 {
+      animation: float-slow 15s infinite ease-in-out;
+    }
+
+    .anim-float-2 {
+      animation: float-medium 12s infinite ease-in-out;
+    }
+
+    .anim-float-3 {
+      animation: float-fast 10s infinite ease-in-out;
+    }
+
+    /* Scroll Reveal Items */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Slide-in/out Toast */
+    .skeuo-toast {
+      animation: slide-toast 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slide-toast {
+      0% {
+        transform: translateY(100px) scale(0.8);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 antialiased overflow-x-hidden">
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- HEADER / NAVIGATION (Skeuomorphic Brushed Metal) -->
+  <nav id="navbar" class="brushed-metal fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-4 px-4 lg:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2 text-white group">
+        <!-- Inline Bike Logo -->
+        <svg
+          class="w-10 h-8 text-coral filter drop-shadow-[0_2px_4px_rgba(255,77,27,0.4)] transition-transform duration-300 group-hover:rotate-[-12deg]"
+          viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="25" cy="40" r="14" />
+          <circle cx="75" cy="40" r="14" />
+          <path d="M 25 40 L 48 40 L 70 20 Z" fill="none" />
+          <path d="M 25 40 L 40 20 L 70 20" />
+          <path d="M 40 20 L 48 40" />
+          <path d="M 70 20 L 75 40" />
+          <path d="M 70 20 L 68 12 L 60 12" />
+          <path d="M 36 18 L 44 18" stroke-width="4" />
+        </svg>
+        <span class="font-heading text-2xl lg:text-3xl tracking-wider text-white">D & R <span class="text-coral">CYCLE
+            STORE</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide text-slate-300">
+        <a href="#home" class="nav-link hover:text-white transition-colors duration-200">HOME</a>
+        <a href="#ages-4-6" class="nav-link hover:text-white transition-colors duration-200">AGES 4–6</a>
+        <a href="#ages-8-12" class="nav-link hover:text-white transition-colors duration-200">AGES 8–12</a>
+        <a href="#ages-14-18" class="nav-link hover:text-white transition-colors duration-200">AGES 14–18</a>
+        <a href="#catalogue" class="nav-link hover:text-white transition-colors duration-200">CATALOGUE</a>
+        <a href="#about" class="nav-link hover:text-white transition-colors duration-200">ABOUT & CONTACT</a>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-4">
+        <!-- Wishlist Toggle Button -->
+        <button id="wishlist-toggle-btn" class="relative text-white hover:text-coral transition-all duration-300 focus:outline-none p-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center cursor-pointer" onclick="toggleWishlistDrawer()">
+          <i data-lucide="heart" class="w-6.5 h-6.5"></i>
+          <span id="wishlist-badge" class="absolute -top-1.5 -right-1.5 bg-coral text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 transform scale-0">0</span>
+        </button>
+
+        <!-- Desktop Action: CTA -->
+        <div class="hidden md:block">
+          <a href="#catalogue"
+            class="btn-skeuo-primary px-5 py-2.5 rounded-full text-xs font-bold tracking-widest block">EXPLORE ALL</a>
+        </div>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-white hover:text-coral focus:outline-none transition-colors">
+          <i data-lucide="menu" class="w-8 h-8"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer"
+      class="hidden md:hidden absolute top-full left-0 right-0 bg-[#0e1423] border-t border-slate-800 shadow-2xl flex-col py-6 px-4 gap-4 text-center font-bold font-sans text-slate-300">
+      <a href="#home" class="mobile-nav-link hover:text-white py-2 block border-b border-slate-900">HOME</a>
+      <a href="#ages-4-6" class="mobile-nav-link hover:text-white py-2 block border-b border-slate-900">AGES 4–6</a>
+      <a href="#ages-8-12" class="mobile-nav-link hover:text-white py-2 block border-b border-slate-900">AGES 8–12</a>
+      <a href="#ages-14-18" class="mobile-nav-link hover:text-white py-2 block border-b border-slate-900">AGES 14–18</a>
+      <a href="#catalogue" class="mobile-nav-link hover:text-white py-2 block border-b border-slate-900">CATALOGUE</a>
+      <a href="#about" class="mobile-nav-link hover:text-white py-2 block">ABOUT & CONTACT</a>
+    </div>
+  </nav>
+
+  <!-- SECTION 0: HERO BANNER (3D Parallax Depth, Drifting Bubbles) -->
+  <header id="home"
+    class="relative pt-24 min-h-screen bg-navy text-white overflow-hidden flex items-center justify-center">
+    <!-- Animated Background Bubbles (Blur layers) -->
+    <div class="absolute -top-20 -left-20 w-96 h-96 bg-cobalt/20 rounded-full blur-[100px] anim-float-1"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-coral/15 rounded-full blur-[110px] anim-float-2"></div>
+    <div class="absolute top-1/2 left-10 w-80 h-80 bg-lime/10 rounded-full blur-[90px] anim-float-3"></div>
+    <div class="absolute bottom-20 left-1/3 w-80 h-80 bg-amber/10 rounded-full blur-[100px] anim-float-1"></div>
+
+    <!-- Hero Content -->
+    <div class="max-w-5xl mx-auto px-4 text-center z-10 flex flex-col items-center justify-center">
+      <!-- Floating Discount Glossy Sticker Sticker (20% OFF) -->
+      <div
+        class="glossy-sticker w-32 h-32 rounded-full flex flex-col items-center justify-center animate-bounce mb-8 cursor-pointer relative z-20">
+        <span class="text-xs tracking-wider opacity-90 mt-2 font-sans font-bold">LIMITED TIME</span>
+        <span class="text-3xl font-heading leading-none">20% OFF</span>
+        <span class="text-xs tracking-widest opacity-95 mb-2 font-sans">ALL CYCLES</span>
+      </div>
+
+      <h1
+        class="font-heading text-6xl md:text-8xl lg:text-9xl tracking-tight leading-none text-white drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)]">
+        RIDE YOUR <span class="text-coral">WAY</span>
+      </h1>
+      <p class="mt-4 text-lg md:text-2xl text-slate-300 max-w-2xl font-sans tracking-wide">
+        Premium cycles for every age. Built for adventure. Chittoor's most trusted cycle store since 2009.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-center z-20">
+        <a href="#catalogue"
+          class="btn-skeuo-primary px-8 py-4 rounded-full text-base font-bold tracking-widest uppercase">
+           Shop Catalogue
+        </a>
+        <a href="#about"
+          class="px-8 py-3.5 rounded-full border-2 border-slate-400 hover:border-white text-base font-bold tracking-wider hover:bg-white/5 transition-all">
+          Contact Us
+        </a>
+      </div>
+
+      <!-- Promotional Banner Card -->
+      <div
+        class="mt-12 select-none pointer-events-none rounded-xl bg-slate-800/40 backdrop-blur border border-white/10 px-6 py-2.5 flex items-center gap-3 shadow-xl">
+        <span class="text-coral text-xl">🔥</span>
+        <span class="text-xs md:text-sm font-semibold tracking-wider text-slate-200">
+            FESTIVE SEASON SALE IS LIVE IN CHITTOOR!
+        </span>
+      </div>
+    </div>
+
+    <!-- Wave Bottom Divider -->
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg viewBox="0 0 1440 120" fill="none" class="w-full h-12 text-slate-50">
+        <path
+          d="M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z"
+          fill="currentColor"></path>
+      </svg>
+    </div>
+  </header>
+
+  <!-- SECTION 1: LITTLE RIDERS (Ages 4-6) -->
+  <section id="ages-4-6"
+    class="relative py-28 px-4 lg:px-8 border-l-[12px] border-lime min-h-screen flex flex-col justify-center bg-[#062412] text-white">
+    <div class="max-w-7xl mx-auto w-full">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div class="reveal-item">
+          <span class="text-lime font-heading text-lg lg:text-xl tracking-wider block mb-2">CATEGORY 01</span>
+          <h2 class="font-heading text-5xl md:text-6xl text-white tracking-tight">LITTLE RIDERS · <span
+              class="text-lime bg-white px-3 py-1 rounded inline-block">AGES 4–6</span></h2>
+          <p class="text-slate-300 font-sans mt-3 text-lg max-w-xl">Safe, sturdy training-wheel bikes designed to build
+            confidence and trigger precious childhood memories.</p>
+        </div>
+        <a href="#catalogue" onclick="filterCatalogue('4-6')"
+          style="color: #4a7c2f;"
+          class="bg-white px-6 py-3 rounded-xl font-bold tracking-wider hover:bg-lime hover:text-slate-900 transition-all text-sm shadow-md self-start shrink-0">
+          View All Kids Bicycles →
+        </a>
+      </div>
+
+      <!-- 3-Card Grid for Section 01 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-item" id="home-grid-4-6">
+        <!-- Dynamic cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: GROWING GEARS (Ages 8-12) -->
+  <section id="ages-8-12"
+    class="relative py-28 px-4 lg:px-8 border-l-[12px] border-amber min-h-screen flex flex-col justify-center bg-[#2b1e02] text-white">
+    <div class="max-w-7xl mx-auto w-full">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div class="reveal-item">
+          <span class="text-amber font-heading text-lg lg:text-xl tracking-wider block mb-2">CATEGORY 02</span>
+          <h2 class="font-heading text-5xl md:text-6xl text-white tracking-tight">GROWING GEARS · <span
+              class="text-amber bg-white px-3 py-1 rounded inline-block">AGES 8–12</span></h2>
+          <p class="text-slate-300 font-sans mt-3 text-lg max-w-xl">Multi-speed junior mountain and gear bikes loaded
+            with robust safety equipment for expanding neighborhoods.</p>
+        </div>
+        <a href="#catalogue" onclick="filterCatalogue('8-12')"
+          style="color: #92680a;"
+          class="bg-white px-6 py-3 rounded-xl font-bold tracking-wider hover:bg-amber hover:text-slate-900 transition-all text-sm shadow-md shrink-0">
+          View All Junior Bicycles →
+        </a>
+      </div>
+
+      <!-- 3-Card Grid for Section 02 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-item" id="home-grid-8-12">
+        <!-- Dynamic cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: STREET WARRIORS (Ages 14-18) -->
+  <section id="ages-14-18"
+    class="relative py-28 px-4 lg:px-8 border-l-[12px] border-cobalt min-h-screen bg-slate-900 text-white flex flex-col justify-center">
+    <div class="max-w-7xl mx-auto w-full reveal-item">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div>
+          <span class="text-cobalt font-heading text-lg lg:text-xl tracking-wider block mb-2">CATEGORY 03</span>
+          <h2 class="font-heading text-5xl md:text-6xl text-white tracking-tight">STREET WARRIORS · <span
+              class="text-cobalt bg-white text-slate-900 px-3 py-1 rounded inline-block">AGES 14–18</span></h2>
+          <p class="text-slate-300 font-sans mt-3 text-lg max-w-xl">Ultimate sports performance cycles with premium
+            alloy frames, disc-brakes, and heavy gear ranges.</p>
+        </div>
+        <a href="#catalogue" onclick="filterCatalogue('14-18')"
+          class="text-cobalt bg-white px-6 py-3 rounded-xl font-bold tracking-wider hover:bg-cobalt hover:text-white transition-all text-sm shadow-md">
+          View All Senior Bicycles →
+        </a>
+      </div>
+
+      <!-- 3-Card Grid for Section 03 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="home-grid-14-18">
+        <!-- Dynamic cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE PAGE (#catalogue) -->
+  <section id="catalogue" class="relative py-24 px-4 lg:px-8 bg-slate-50 min-h-screen">
+    <div class="max-w-7xl mx-auto">
+      <!-- Title Header -->
+      <div class="text-center mb-16 reveal-item">
+        <span class="text-cobalt font-heading text-lg tracking-wider">PREMIUM COLLECTION</span>
+        <h2 class="font-heading text-5xl md:text-7xl text-slate-900 tracking-tight mt-1">THE FULL CATALOGUE</h2>
+        <p class="text-slate-500 font-sans mt-2 text-lg">Find your perfect ride. Browse and add your favorites to a wishlist!</p>
+
+        <!-- Colored Accent Line -->
+        <div class="w-24 h-1.5 bg-coral mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <!-- Filter Navigation Bar -->
+      <div
+        class="flex flex-wrap items-center justify-center gap-3 mb-12 bg-white p-3 rounded-2xl border border-slate-200 shadow-md max-w-3xl mx-auto reveal-item">
+        <button onclick="filterCatalogue('all')" id="filter-btn-all"
+          class="filter-btn px-6 py-2.5 rounded-xl font-bold text-sm tracking-wide transition-all bg-slate-900 text-white shadow-inner">
+          ALL CYCLES
+        </button>
+        <button onclick="filterCatalogue('4-6')" id="filter-btn-4-6"
+          class="filter-btn px-6 py-2.5 rounded-xl font-bold text-sm tracking-wide transition-all text-slate-600 hover:bg-slate-100">
+          AGES 4–6
+        </button>
+        <button onclick="filterCatalogue('8-12')" id="filter-btn-8-12"
+          class="filter-btn px-6 py-2.5 rounded-xl font-bold text-sm tracking-wide transition-all text-slate-600 hover:bg-slate-100">
+          AGES 8–12
+        </button>
+        <button onclick="filterCatalogue('14-18')" id="filter-btn-14-18"
+          class="filter-btn px-6 py-2.5 rounded-xl font-bold text-sm tracking-wide transition-all text-slate-600 hover:bg-slate-100">
+          AGES 14–18
+        </button>
+      </div>
+
+      <!-- Full Catalogue Grid 22 elements -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="catalogue-grid-container">
+        <!-- Dynamic JS Products -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & CONTACT (#about) -->
+  <section id="about" class="relative py-28 px-4 lg:px-8 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+
+      <!-- Left Column: Story & Sticky Quotes -->
+      <div class="lg:col-span-7 flex flex-col gap-10 reveal-item">
+        <div>
+          <span class="text-coral font-heading text-lg tracking-wider uppercase">OUR HERITAGE</span>
+          <h2 class="font-heading text-5xl md:text-6xl text-slate-900 tracking-tight mt-1">D & R CYCLE STORE</h2>
+          <div class="w-16 h-1 bg-coral mt-4 mb-6 rounded-full"></div>
+          <p class="text-slate-600 font-sans text-lg leading-relaxed">
+            D & R Cycle Store was founded in 2009 by Deepak and Rajan, two cycling enthusiasts who believed that every
+            child deserves the joy of riding. For over 15 years, we have been Chittoor's most trusted
+            destination for quality bicycles across all age groups. What started as a small shop has grown into a
+            beloved community landmark.
+          </p>
+        </div>
+
+        <!-- Counters Block -->
+        <div class="grid grid-cols-2 gap-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-center border-r border-slate-200">
+            <span id="counter-families" data-target="5000"
+              class="animate-counter font-heading text-5xl text-coral block">0</span>
+            <span class="text-sm font-bold uppercase tracking-wider text-slate-500 mt-1 block">FAMILIES SERVED</span>
+          </div>
+          <div class="text-center">
+            <span id="counter-years" data-target="15"
+              class="animate-counter font-heading text-5xl text-cobalt block">0</span>
+            <span class="text-sm font-bold uppercase tracking-wider text-slate-500 mt-1 block">YEARS SERVICE</span>
+          </div>
+        </div>
+
+        <!-- 3 Skeuomorphic Sticky Note Quotes (Interactive / slightly rotated) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
+          <!-- Sticky 1 -->
+          <div class="sticky-note p-6 rotate-[-2deg] hover:rotate-0 transition-transform duration-300 select-none">
+            <div class="tape-graphic"></div>
+            <p class="font-handwriting text-slate-800 text-2xl leading-tight mb-4">"Every ride begins with the right
+              cycle."</p>
+            <div class="text-xs font-bold text-slate-600 tracking-wider text-right font-sans">— DEEPAK, Co-Founder</div>
+          </div>
+
+          <!-- Sticky 2 -->
+          <div class="sticky-note p-6 rotate-[3deg] hover:rotate-0 transition-transform duration-300 select-none">
+            <div class="tape-graphic"></div>
+            <p class="font-handwriting text-slate-800 text-2xl leading-tight mb-4">"We don't just sell cycles. We sell
+              memories."</p>
+            <div class="text-xs font-bold text-slate-600 tracking-wider text-right font-sans">— RAJAN, Co-Founder</div>
+          </div>
+
+          <!-- Sticky 3 -->
+          <div class="sticky-note p-6 rotate-[-1deg] hover:rotate-0 transition-transform duration-300 select-none">
+            <div class="tape-graphic"></div>
+            <p class="font-handwriting text-slate-800 text-2xl leading-tight mb-4">"Trusted by 5,000+ happy families
+              since 2009."</p>
+            <div class="text-xs font-bold text-slate-600 tracking-wider text-right font-sans">— D&R STORE TEAM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Skeuomorphic Leather Contact Card -->
+      <div class="lg:col-span-5 reveal-item">
+        <div class="bg-leather text-white p-8 lg:p-10">
+          <!-- Header detail inside leather card (metal badge visual style) -->
+          <div class="flex items-center gap-3 border-b border-white/10 pb-6 mb-8">
+            <div
+              class="w-12 h-12 rounded-full bg-amber flex items-center justify-center text-slate-900 border border-white/20 shadow-md">
+              <i data-lucide="store" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-heading text-3xl tracking-wide text-white leading-none">D & R CYCLE STORE</h3>
+              <span class="font-sans text-xs text-slate-400 tracking-widest block mt-1 uppercase">ESTD. 2009 ·
+                CHITTOOR</span>
+            </div>
+          </div>
+
+          <!-- Details list -->
+          <div class="flex flex-col gap-6 font-sans text-slate-300">
+            <div class="flex gap-4 items-start">
+              <div class="text-coral mt-1 bg-white/5 p-2 rounded-lg border border-white/5"><i data-lucide="map-pin"
+                  class="w-5 h-5"></i></div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Address</span>
+                <p class="text-base text-white mt-0.5 leading-relaxed">
+                  D & R Cycle Store, MG Road, Chittoor, Andhra Pradesh – 695001
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 items-start">
+              <div class="text-lime mt-1 bg-white/5 p-2 rounded-lg border border-white/5"><i data-lucide="phone"
+                  class="w-5 h-5"></i></div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Contact Number</span>
+                <p class="text-base text-white mt-0.5 font-semibold">9490503034</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 items-start">
+              <div class="text-amber mt-1 bg-white/5 p-2 rounded-lg border border-white/5"><i data-lucide="clock"
+                  class="w-5 h-5"></i></div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Operating Hours</span>
+                <p class="text-sm text-slate-200 mt-0.5 leading-relaxed">
+                  <span class="font-semibold text-white">Mon–Sat:</span> 9AM – 8PM<br />
+                  <span class="font-semibold text-white">Sun:</span> 10AM – 6PM
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media Buttons (Glossy) -->
+          <div class="mt-8 pt-8 border-t border-white/10">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-4">Connect Directly with
+              founders</span>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <!-- WhatsApp button -->
+              <a href="https://wa.me/9490503034" target="_blank"
+                class="flex-1 text-center py-3 px-4 rounded-xl font-bold font-sans text-sm tracking-wide bg-emerald-600 hover:bg-emerald-500 shadow-md transition-all border border-emerald-700 font-bold text-white flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+              </a>
+              <!-- Email button -->
+              <a href="mailto:contact@dandrcycles.in"
+                class="flex-1 text-center py-3 px-4 rounded-xl font-bold font-sans text-sm tracking-wide bg-rose-600 hover:bg-rose-500 shadow-md transition-all border border-rose-700 font-bold text-white flex items-center justify-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4"></i> Email Store
+              </a>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER (Dark Navy) -->
+  <footer
+    class="bg-[#070b15] text-slate-400 hover:text-slate-300 transition-colors py-12 px-4 lg:px-8 border-t border-slate-900">
+    <div
+      class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <div class="font-heading text-2xl tracking-widest text-white mb-2">D & R CYCLE STORE</div>
+        <p class="text-xs text-slate-500 font-sans">© 2026 D & R Cycle Store. All rights reserved. Designed & built with
+          ❤️ in Chittoor.</p>
+      </div>
+
+      <!-- Social link rings -->
+      <div class="flex items-center gap-3">
+        <a href="#"
+          class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center border border-slate-800 text-slate-300 hover:text-coral hover:border-coral transition-all">
+          <i data-lucide="facebook" class="w-4 h-4"></i>
+        </a>
+        <a href="#"
+          class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center border border-slate-800 text-slate-300 hover:text-coral hover:border-coral transition-all">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+        </a>
+        <a href="#"
+          class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center border border-slate-800 text-slate-300 hover:text-coral hover:border-coral transition-all">
+          <i data-lucide="twitter" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </footer>  <!-- Backdrop Overlay -->
+  <div id="modal-backdrop" class="backdrop-overlay" onclick="closeAllOverlays()"></div>
+
+  <!-- Product Details Modal -->
+  <div id="product-details-modal" class="product-modal">
+    <!-- Left Column: Image/Illustration Area -->
+    <div id="modal-image-side" class="w-full md:w-1/2 bg-slate-50 flex items-center justify-center p-8 relative min-h-[220px] md:min-h-full">
+      <!-- Dynamic Image or SVG content goes here -->
+    </div>
+    
+    <!-- Right Column: Content and details -->
+    <div class="w-full md:w-1/2 p-8 overflow-y-auto flex flex-col justify-between h-[360px] md:h-full bg-white relative">
+      <!-- Close Button -->
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 transition-all duration-200 bg-slate-100 hover:bg-slate-200 p-2 rounded-full flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      
+      <div class="flex-1 pr-2">
+        <!-- Category badge -->
+        <span id="modal-badge" class="px-2.5 py-1 text-xs font-bold rounded-full mb-3 inline-block"></span>
+        
+        <!-- Title -->
+        <h3 id="modal-title" class="font-heading text-3xl tracking-wide text-slate-900 mb-2 mt-1 leading-tight"></h3>
+        
+        <!-- Price Block -->
+        <div class="flex items-baseline gap-2 mb-4">
+          <span id="modal-original-price" class="text-sm text-slate-400 line-through"></span>
+          <span id="modal-disc-price" class="text-2xl font-extrabold text-coral font-sans leading-none"></span>
+          <span class="text-xs text-lime bg-slate-900 font-bold px-2 py-0.5 rounded border border-slate-800 ml-2 select-none">20% OFF</span>
+        </div>
+        
+        <!-- Description -->
+        <p id="modal-description" class="text-slate-600 font-sans text-sm leading-relaxed mb-5"></p>
+        
+        <!-- Specifications -->
+        <div class="mb-5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Specifications</h4>
+          <div class="grid grid-cols-2 gap-2 text-center text-[10px] font-bold text-slate-500">
+            <div class="flex flex-col items-center gap-1 p-2 rounded bg-slate-50 border border-slate-100 shadow-inner">
+              <i data-lucide="layers" class="w-4 h-4 text-slate-400" id="modal-spec-frame-icon"></i>
+              <span id="modal-spec-frame" class="truncate w-full mt-1.5"></span>
+            </div>
+            <div class="flex flex-col items-center gap-1 p-2 rounded bg-slate-50 border border-slate-100 shadow-inner">
+              <i data-lucide="disc" class="w-4 h-4 text-slate-400" id="modal-spec-brake-icon"></i>
+              <span id="modal-spec-brake" class="truncate w-full mt-1.5"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Features -->
+        <div class="mb-5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Highlights</h4>
+          <ul id="modal-features-list" class="text-xs text-slate-600 font-sans list-disc list-inside space-y-1 pl-1">
+            <!-- Dynamic list items -->
+          </ul>
+        </div>
+
+        <!-- Color Variants -->
+        <div id="modal-variants-section" class="mb-6">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Available Colors</h4>
+          <div id="modal-variants" class="flex gap-2">
+            <!-- Color pills -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Add to Cart CTA -->
+      <div id="modal-cta-container" class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-4">
+        <!-- Modal Add to Wishlist Button -->
+        <button id="modal-add-to-cart-btn" class="btn-skeuo-primary w-full py-4 rounded-xl font-bold tracking-widest text-xs uppercase flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="heart" class="w-4 h-4"></i> Add to Wishlist
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlist-drawer" class="cart-drawer">
+    <!-- Header -->
+    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="heart" class="w-6 h-6 text-coral fill-current"></i>
+        <h3 class="font-heading text-2xl tracking-wide text-slate-900 mt-1">Your Wishlist</h3>
+      </div>
+      <button onclick="toggleWishlistDrawer()" class="text-slate-400 hover:text-slate-950 transition-colors p-1 bg-slate-50 hover:bg-slate-100 rounded-full cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    
+    <!-- Scrollable Wishlist Item list -->
+    <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Wishlist items render here -->
+    </div>
+    
+    <!-- Footer -->
+    <div class="p-6 border-t border-slate-100 bg-slate-50 text-center font-sans text-xs text-slate-400">
+      <p>Save your favorite cycles here. Visit our store in Chittoor to purchase!</p>
+    </div>
+  </div>
+
+
+  <!-- JAVASCRIPT FOR DYNAMIC DATA RENDERING AND INTERACTIVE FEATURES -->
+  <script>
+    // 22 Dynamic Cycle Products database representing the collection 
+    const cyclesData = [
+      { id: 1, name: "Tiny Trike Pro", ageGroup: "4-6", ageBadge: "Ages 4–6", parts: { frame: "Steel Frame", gears: "No Gears", brake: "Coaster Brake" }, originalPrice: 3499, status: "IN_STOCK", image: "assets/tiny-trike-pro.png" },
+      { id: 2, name: "StarWheels Mini", ageGroup: "4-6", ageBadge: "Ages 4–6", parts: { frame: "Alloy Frame", gears: "No Gears", brake: "Hand Brake" }, originalPrice: 4199, status: "IN_STOCK", image: "assets/starwheels.png" },
+      { id: 3, name: "Bumble Bee Rider", ageGroup: "4-6", ageBadge: "Ages 4–6", parts: { frame: "Steel Frame", gears: "No Gears", brake: "Coaster Brake" }, originalPrice: 3899, status: "IN_STOCK", image: "assets/bumblebee.png" },
+      { id: 4, name: "Rainbow Rush", ageGroup: "4-6", ageBadge: "Ages 4–6", parts: { frame: "Alloy Frame", gears: "No Gears", brake: "Drum Brake" }, originalPrice: 4599, status: "OUT_OF_STOCK", image: "assets/rainbow.png" },
+      { id: 5, name: "Trailblazer Junior", ageGroup: "8-12", ageBadge: "Ages 8–12", parts: { frame: "Steel Frame", gears: "6 Gears", brake: "V-Brake" }, originalPrice: 6999, status: "IN_STOCK", image: "assets/trailblazer.png" },
+      { id: 6, name: "Speedster X8", ageGroup: "8-12", ageBadge: "Ages 8–12", parts: { frame: "Alloy Frame", gears: "7 Gears", brake: "Disc Brake" }, originalPrice: 8499, status: "IN_STOCK", image: "assets/speedster.png" },
+      { id: 7, name: "Mountain Cub 12", ageGroup: "8-12", ageBadge: "Ages 8–12", parts: { frame: "Steel Frame", gears: "6 Gears", brake: "V-Brake" }, originalPrice: 7299, status: "IN_STOCK", image: "assets/mountainclub.png" },
+      { id: 8, name: "Turbo Glide 10", ageGroup: "8-12", ageBadge: "Ages 8–12", parts: { frame: "Carbon Alloy", gears: "7 Gears", brake: "Disc Brake" }, originalPrice: 9199, status: "IN_STOCK", image: "assets/turboglide.png" },
+      { id: 9, name: "Jungle Cruiser", ageGroup: "8-12", ageBadge: "Ages 8–12", parts: { frame: "Steel Frame", gears: "6 Gears", brake: "Caliper Brake" }, originalPrice: 6499, status: "OUT_OF_STOCK", image: "assets/junglecruiser.png" },
+      { id: 10, name: "SwiftRider 12", ageGroup: "8-12", ageBadge: "Ages 8–12", parts: { frame: "Alloy Frame", gears: "7 Gears", brake: "V-Brake" }, originalPrice: 7799, status: "IN_STOCK", image: "assets/swiftrider.png" },
+      { id: 11, name: "Urban Phantom 18", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Aluminium Frame", gears: "21 Gears", brake: "Disc Brake" }, originalPrice: 12999, status: "IN_STOCK", image: "assets/urbanphantom.png" },
+      { id: 12, name: "CrossFire Pro", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Carbon Alloy", gears: "18 Gears", brake: "Hydraulic Disc" }, originalPrice: 15499, status: "IN_STOCK", image: "assets/crossfire.png" },
+      { id: 13, name: "NightHawk Elite", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Aluminium Frame", gears: "24 Gears", brake: "Disc Brake" }, originalPrice: 18999, status: "IN_STOCK", image: "assets/nighthawk.png" },
+      { id: 14, name: "Road Rebel 16", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Steel Frame", gears: "21 Gears", brake: "V-Brake" }, originalPrice: 11499, status: "OUT_OF_STOCK", image: "assets/roadrebel.png" },
+      { id: 15, name: "Peak Storm MTB", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Aluminium Frame", gears: "21 Gears", brake: "Disc Brake" }, originalPrice: 14299, status: "IN_STOCK", image: "assets/peakstorm.png" },
+      { id: 16, name: "Velocity Z", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Carbon Alloy", gears: "24 Gears", brake: "Hydraulic Disc" }, originalPrice: 21999, status: "IN_STOCK", image: "assets/velocity.png" },
+      { id: 17, name: "City Glide 16", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Alloy Frame", gears: "7 Gears", brake: "Caliper Brake" }, originalPrice: 9999, status: "IN_STOCK", image: "assets/cityglide.png" },
+      { id: 18, name: "BlazeRunner X", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Aluminium Frame", gears: "18 Gears", brake: "Disc Brake" }, originalPrice: 13499, status: "IN_STOCK", image: "assets/blazerunner.png" },
+      { id: 19, name: "DirtKing Pro", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Steel Frame", gears: "21 Gears", brake: "V-Brake" }, originalPrice: 10999, status: "OUT_OF_STOCK", image: "assets/dirtking.png" },
+      { id: 20, name: "Mini Flash", ageGroup: "4-6", ageBadge: "Ages 4–6", parts: { frame: "Alloy Frame", gears: "No Gears", brake: "Coaster Brake" }, originalPrice: 3299, status: "IN_STOCK", image: "assets/miniflash.png" },
+      { id: 21, name: "Gearhead Jr 10", ageGroup: "8-12", ageBadge: "Ages 8–12", parts: { frame: "Steel Frame", gears: "6 Gears", brake: "V-Brake" }, originalPrice: 7199, status: "IN_STOCK", image: "assets/gearhead.png" },
+      { id: 22, name: "Thunder Comet", ageGroup: "14-18", ageBadge: "Ages 14–18", parts: { frame: "Carbon Alloy", gears: "21 Gears", brake: "Disc Brake" }, originalPrice: 16799, status: "OUT_OF_STOCK", image: "assets/thundercomet.png" }
+    ];
+
+    // --- Product Details Generation ---
+    const getProductDetails = (cycle) => {
+      let description = "";
+      let features = [];
+      let variants = [];
+
+      if (cycle.ageGroup === "4-6") {
+        description = `The ${cycle.name} is designed with safety and stability in mind, providing the perfect entry point for young riders. Featuring a durable ${cycle.parts.frame} and responsive ${cycle.parts.brake}, it builds confidence while providing a smooth, fun ride.`;
+        features = [
+          "Durable and lightweight frame construction",
+          "Optimized for balance and child safety",
+          "Comfortable, slip-resistant seat with back support",
+          "Front accessory basket and training wheel compatibility"
+        ];
+        variants = ["Ocean Blue", "Candy Pink", "Sunset Yellow"];
+      } else if (cycle.ageGroup === "8-12") {
+        description = `Built for action and exploration, the ${cycle.name} junior bicycle features a high-tensile ${cycle.parts.frame} and easy-shifting gear system. Equipped with responsive ${cycle.parts.brake} for all-weather confidence on neighborhood roads and gravel trails.`;
+        features = [
+          "Robust structural frame design for active riding",
+          "Multi-gear shifting system for easy hill climbing",
+          "All-terrain high-traction pneumatic tires",
+          "Adjustable seat height and safety reflector kit"
+        ];
+        variants = ["Stealth Black", "Acid Green", "Sonic Red"];
+      } else {
+        description = `An elite performance bicycle engineered for senior riders. The ${cycle.name} combines a high-performance ${cycle.parts.frame} with a professional-grade shifting system and high-response ${cycle.parts.brake} for superior control and speed.`;
+        features = [
+          "Aerospace-grade frame material for minimal weight",
+          "Precision transmission system with high gear ranges",
+          "Responsive braking system for high-speed control",
+          "Double-wall performance rims and shock absorber fork"
+        ];
+        variants = ["Carbon Gray", "Electric Blue", "Matte Crimson"];
+      }
+
+      return { description, features, variants };
+    };
+
+    // --- Wishlist State Management ---
+    let wishlist = JSON.parse(localStorage.getItem("dr_cycle_wishlist")) || [];
+
+    const saveWishlist = () => {
+      localStorage.setItem("dr_cycle_wishlist", JSON.stringify(wishlist));
+      updateWishlistUI();
+    };
+
+    const toggleWishlistDrawer = () => {
+      const drawer = document.getElementById("wishlist-drawer");
+      const backdrop = document.getElementById("modal-backdrop");
+      
+      drawer.classList.toggle("active");
+      
+      if (drawer.classList.contains("active")) {
+        backdrop.classList.add("active");
+        renderWishlistItems();
+      } else {
+        const modal = document.getElementById("product-details-modal");
+        if (!modal.classList.contains("active")) {
+          backdrop.classList.remove("active");
+        }
+      }
+    };
+
+    const toggleWishlist = (id) => {
+      const cycle = cyclesData.find(c => c.id === id);
+      if (!cycle) return;
+
+      const index = wishlist.findIndex(item => item.id === id);
+      if (index !== -1) {
+        // Remove from wishlist
+        wishlist.splice(index, 1);
+        saveWishlist();
+        triggerToast(cycle.name, false);
+      } else {
+        // Add to wishlist
+        wishlist.push({
+          id: cycle.id,
+          name: cycle.name,
+          originalPrice: cycle.originalPrice,
+          image: cycle.image || null,
+          ageGroup: cycle.ageGroup
+        });
+        saveWishlist();
+        triggerToast(cycle.name, true);
+      }
+      
+      // Update UI of target card button if it exists
+      const cardBtn = document.getElementById(`wishlist-btn-${id}`);
+      if (cardBtn) {
+        const styles = getThemeStyles(cycle.ageGroup);
+        const inWishlist = wishlist.some(item => item.id === id);
+        if (inWishlist) {
+          cardBtn.className = "w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-200 cursor-pointer bg-red-50 border-red-200 text-red-500 shadow-sm";
+          cardBtn.innerHTML = `<i data-lucide="heart" class="w-5 h-5 fill-current"></i>`;
+        } else {
+          cardBtn.className = "w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-200 cursor-pointer bg-slate-50 border-slate-200 text-slate-400 hover:text-slate-600 hover:bg-slate-100";
+          cardBtn.innerHTML = `<i data-lucide="heart" class="w-5 h-5"></i>`;
+        }
+      }
+      
+      // Update modal button if it is currently open
+      const modal = document.getElementById("product-details-modal");
+      if (modal.classList.contains("active")) {
+        const modalBtn = document.getElementById("modal-add-to-cart-btn");
+        const inWishlist = wishlist.some(item => item.id === id);
+        if (inWishlist) {
+          modalBtn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 fill-current text-rose-500"></i> Saved to Wishlist`;
+          modalBtn.className = "bg-rose-50 text-rose-500 border border-rose-200 w-full py-4 rounded-xl font-bold tracking-widest text-xs uppercase flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-all duration-200";
+        } else {
+          modalBtn.innerHTML = `<i data-lucide="heart" class="w-4 h-4"></i> Add to Wishlist`;
+          modalBtn.className = "btn-skeuo-primary w-full py-4 rounded-xl font-bold tracking-widest text-xs uppercase flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all duration-200";
+        }
+      }
+      
+      // Refresh items list inside the wishlist drawer if drawer is open
+      const drawer = document.getElementById("wishlist-drawer");
+      if (drawer.classList.contains("active")) {
+        renderWishlistItems();
+      }
+
+      // Re-trigger cards tilt effect calculations or listeners if any
+      lucide.createIcons();
+    };
+
+    const updateWishlistUI = () => {
+      const badge = document.getElementById("wishlist-badge");
+      const totalItems = wishlist.length;
+
+      if (totalItems > 0) {
+        badge.innerText = totalItems;
+        badge.classList.remove("scale-0");
+        badge.classList.add("scale-100");
+      } else {
+        badge.classList.remove("scale-100");
+        badge.classList.add("scale-0");
+      }
+    };
+
+    const renderWishlistItems = () => {
+      const container = document.getElementById("wishlist-items-container");
+      
+      if (wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-20 text-center select-none">
+            <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 mb-4 border border-slate-200">
+              <i data-lucide="heart" class="w-8 h-8"></i>
+            </div>
+            <p class="font-sans text-sm font-semibold text-slate-500">Your wishlist is empty</p>
+            <a href="#catalogue" onclick="toggleWishlistDrawer()" class="text-xs font-bold text-coral uppercase tracking-wider mt-3 block hover:underline">Browse Bicycles</a>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      let itemsHtml = wishlist.map(item => {
+        const imageElement = item.image
+          ? `<img class="w-16 h-16 object-contain rounded-xl border border-slate-100 bg-slate-50" src="${item.image}" alt="${item.name}" />`
+          : `<div class="w-16 h-16 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-1">${getBicycleSvg(item.ageGroup)}</div>`;
+        const discPrice = Math.round(item.originalPrice * 0.8);
+
+        return `
+          <div class="flex gap-4 bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm relative group">
+            ${imageElement}
+            <div class="flex-1 min-w-0">
+              <h4 class="font-sans font-bold text-sm text-slate-900 truncate pr-6 mt-0.5">${item.name}</h4>
+              <span class="text-[10px] text-slate-400 font-sans block mt-0.5">Ages ${item.ageGroup}</span>
+              
+              <div class="flex items-center justify-between mt-3">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-[10px] text-slate-400 line-through">₹${item.originalPrice.toLocaleString('en-IN')}</span>
+                  <span class="font-sans font-bold text-sm text-coral">₹${discPrice.toLocaleString('en-IN')}</span>
+                </div>
+              </div>
+            </div>
+            
+            <button onclick="toggleWishlist(${item.id})" class="absolute top-3.5 right-3.5 text-slate-300 hover:text-coral transition-colors cursor-pointer p-1">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = itemsHtml;
+      lucide.createIcons();
+    };
+
+    const checkoutCart = () => {
+      if (cart.length === 0) return;
+      alert(`Thank you for your order! Checkout simulated successfully.\nTotal Subtotal: ${document.getElementById("cart-subtotal").innerText}\nOrder confirmation has been generated.`);
+      cart = [];
+      saveCart();
+      toggleCart();
+    };
+
+    // --- Product Details Modal Management ---
+    const openProductModal = (id, event) => {
+      if (event && event.target.closest('button')) return;
+
+      const cycle = cyclesData.find(c => c.id === id);
+      if (!cycle) return;
+
+      const details = getProductDetails(cycle);
+      const styles = getThemeStyles(cycle.ageGroup);
+      const isOutOfStock = cycle.status === "OUT_OF_STOCK";
+      const discPrice = Math.round(cycle.originalPrice * 0.8);
+
+      const badge = document.getElementById("modal-badge");
+      badge.innerText = cycle.ageBadge;
+      badge.className = `px-2.5 py-1 text-xs font-bold rounded-full mb-3 inline-block ${styles.badge}`;
+
+      document.getElementById("modal-title").innerText = cycle.name;
+      document.getElementById("modal-original-price").innerText = `₹${cycle.originalPrice.toLocaleString('en-IN')}`;
+      document.getElementById("modal-disc-price").innerText = `₹${discPrice.toLocaleString('en-IN')}`;
+      document.getElementById("modal-description").innerText = details.description;
+
+      document.getElementById("modal-spec-frame").innerText = cycle.parts.frame;
+      document.getElementById("modal-spec-brake").innerText = cycle.parts.brake;
+
+      document.getElementById("modal-spec-frame-icon").className = `w-4 h-4 ${styles.text}`;
+      document.getElementById("modal-spec-brake-icon").className = `w-4 h-4 ${styles.text}`;
+
+      const list = document.getElementById("modal-features-list");
+      list.innerHTML = details.features.map(f => `<li class="mb-1">${f}</li>`).join('');
+
+      const variantsSection = document.getElementById("modal-variants-section");
+      variantsSection.classList.add("hidden");
+
+      const imageSide = document.getElementById("modal-image-side");
+      if (cycle.image) {
+        imageSide.innerHTML = `<img class="w-auto max-h-56 md:max-h-72 mx-auto object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)]" src="${cycle.image}" alt="${cycle.name}" />`;
+      } else {
+        let svgHtml = getBicycleSvg(cycle.ageGroup);
+        svgHtml = svgHtml.replace('h-48', 'h-56 md:h-72').replace('max-w-[240px]', 'max-w-[320px]');
+        imageSide.innerHTML = svgHtml;
+      }
+
+      const modalBtn = document.getElementById("modal-add-to-cart-btn");
+      const inWishlist = wishlist.some(item => item.id === id);
+      if (inWishlist) {
+        modalBtn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 fill-current text-rose-500"></i> Saved to Wishlist`;
+        modalBtn.className = "bg-rose-50 text-rose-500 border border-rose-200 w-full py-4 rounded-xl font-bold tracking-widest text-xs uppercase flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-all duration-200";
+      } else {
+        modalBtn.innerHTML = `<i data-lucide="heart" class="w-4 h-4"></i> Add to Wishlist`;
+        modalBtn.className = "btn-skeuo-primary w-full py-4 rounded-xl font-bold tracking-widest text-xs uppercase flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all duration-200";
+      }
+      modalBtn.disabled = false;
+      modalBtn.onclick = () => {
+        toggleWishlist(id);
+      };
+
+      const modal = document.getElementById("product-details-modal");
+      const backdrop = document.getElementById("modal-backdrop");
+      
+      backdrop.classList.add("active");
+      modal.classList.add("active");
+
+      lucide.createIcons();
+    };
+
+    const closeProductModal = () => {
+      const modal = document.getElementById("product-details-modal");
+      const backdrop = document.getElementById("modal-backdrop");
+      
+      modal.classList.remove("active");
+      
+      const drawer = document.getElementById("wishlist-drawer");
+      if (!drawer.classList.contains("active")) {
+        backdrop.classList.remove("active");
+      }
+    };
+
+    const closeAllOverlays = () => {
+      closeProductModal();
+      const drawer = document.getElementById("wishlist-drawer");
+      if (drawer.classList.contains("active")) {
+        toggleWishlistDrawer();
+      }
+    };
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAllOverlays();
+      }
+    });
+
+    // Inline Custom SVGs representing different age categories
+    const getBicycleSvg = (category) => {
+      if (category === "4-6") {
+        return `
+            <svg class="w-full h-48 mx-auto max-w-[240px] text-lime-500 filter drop-shadow-[0_4px_6px_rgba(57,255,20,0.15)]" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="25" cy="42" r="11" />
+              <circle cx="25" cy="42" r="4" />
+              <circle cx="75" cy="42" r="11" />
+              <circle cx="75" cy="42" r="4" />
+              <path d="M 25 42 L 45 42 L 67 22" />
+              <path d="M 25 42 L 38 22 L 67 22" />
+              <path d="M 38 22 L 45 42" />
+              <path d="M 67 22 L 75 42" />
+              <path d="M 67 22 L 65 14 L 56 14" />
+              <path d="M 34 20 L 42 20" stroke-width="3" />
+              <!-- Training Wheels -->
+              <circle cx="18" cy="48" r="4" fill="currentColor" stroke="none" />
+              <path d="M 25 42 L 18 48" stroke-width="1.5" />
+              <!-- Cute Kids Basket -->
+              <rect x="67" y="14" width="8" height="7" rx="1" stroke-width="1.5" />
+            </svg>
+          `;
+      } else if (category === "8-12") {
+        return `
+            <svg class="w-full h-48 mx-auto max-w-[240px] text-amber-500 filter drop-shadow-[0_4px_6px_rgba(255,196,0,0.15)]" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="40" r="13" />
+              <circle cx="24" cy="40" r="5" />
+              <circle cx="76" cy="40" r="13" />
+              <circle cx="76" cy="40" r="5" />
+              <path d="M 24 40 L 48 40 L 70 20 Z" />
+              <path d="M 24 40 L 40 20 L 70 20" />
+              <path d="M 40 20 L 48 40" />
+              <path d="M 70 20 L 76 40" stroke-width="3" />
+              <path d="M 70 20 L 68 12 L 60 12" />
+              <path d="M 36 18 L 44 18" stroke-width="3" />
+              <circle cx="48" cy="40" r="3" />
+            </svg>
+          `;
+      } else {
+        return `
+            <svg class="w-full h-48 mx-auto max-w-[240px] text-blue-500 filter drop-shadow-[0_4px_6px_rgba(0,87,255,0.15)]" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="38" r="15" />
+              <circle cx="24" cy="38" r="3" />
+              <circle cx="76" cy="38" r="15" />
+              <circle cx="76" cy="38" r="3" />
+              <path d="M 24 38 L 50 38 L 72 18 Z" stroke-width="2.5" />
+              <path d="M 24 38 L 38 18 L 68 22" stroke-width="2.5" />
+              <path d="M 38 18 L 50 38" stroke-width="2.5" />
+              <path d="M 72 18 L 76 38" stroke-width="2.5" />
+              <!-- Front shocks visual -->
+              <path d="M 73.5 26 L 74.5 30" stroke-width="3" />
+              <path d="M 72 18 L 70 14 L 62 14" />
+              <path d="M 34 16 L 42 16" stroke-width="3" />
+              <circle cx="24" cy="38" r="6" stroke-width="1" stroke-dasharray="1,1" />
+              <circle cx="76" cy="38" r="6" stroke-width="1" stroke-dasharray="1,1" />
+            </svg>
+          `;
+      }
+    };
+
+    // Set accent style properties dynamically for elements
+    const getThemeStyles = (category) => {
+      if (category === "4-6") {
+        return {
+          border: "border-lime-500",
+          text: "text-lime-500",
+          bg: "bg-lime-500",
+          badge: "bg-emerald-100 text-emerald-800",
+          stitchHex: "#22C55E",
+          outline: "after:border-lime-500"
+        };
+      } else if (category === "8-12") {
+        return {
+          border: "border-amber",
+          text: "text-amber",
+          bg: "bg-amber",
+          badge: "bg-amber-100 text-amber-800",
+          stitchHex: "#F59E0B",
+          outline: "after:border-amber"
+        };
+      } else {
+        return {
+          border: "border-cobalt",
+          text: "text-cobalt",
+          bg: "bg-cobalt",
+          badge: "bg-blue-100 text-blue-800",
+          stitchHex: "#0057FF",
+          outline: "after:border-cobalt"
+        };
+      }
+    };
+
+    // Toast Notification Triggers
+    const triggerToast = (itemName) => {
+      const toastContainer = document.getElementById("toast-container");
+
+      const toast = document.createElement("div");
+      toast.className = "skeuo-toast flex items-center gap-3 bg-[#0a0f2c] text-white px-5 py-3 rounded-full border border-cobalt/40 shadow-2xl pointer-events-auto max-w-sm shrink-0 font-sans text-sm font-semibold";
+      toast.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-cobalt/30 flex items-center justify-center text-lime border border-cobalt/40">
+            🛒
+          </div>
+          <div class="flex-1">
+            <span class="text-xs text-slate-400 block font-normal leading-tight">ADDED TO CART</span>
+            <span class="text-white font-bold block">${itemName}</span>
+          </div>
+        `;
+      toastContainer.appendChild(toast);
+
+      // Auto remove toast after 2.3 seconds
+      setTimeout(() => {
+        toast.classList.add("translate-y-[-10px]", "opacity-0", "transition-all", "duration-300");
+        setTimeout(() => { toast.remove(); }, 300);
+      }, 2200);
+    };
+
+    // Create a single HTML Card template
+    const createCardHtml = (cycle, isFullCatalogue = false) => {
+      const discPrice = Math.round(cycle.originalPrice * 0.8);
+      const styles = getThemeStyles(cycle.ageGroup);
+      const isOutOfStock = cycle.status === "OUT_OF_STOCK";
+
+      // Layout attributes depending on whether inside general catalogue
+      const cardClass = isFullCatalogue
+        ? "card-stitched select-none h-full flex flex-col justify-between overflow-hidden p-6"
+        : "card-stitched select-none h-full flex flex-col justify-between overflow-hidden p-7 mt-2";
+
+      return `
+          <div class="tilt-container" style="--accent-stroke: ${styles.stitchHex}">
+            <div class="tilt-card ${cardClass} cursor-pointer" style="border-top: 4px solid ${styles.stitchHex}" onclick="openProductModal(${cycle.id}, event)">
+              
+              <!-- Card Header -->
+              <div class="relative">
+                <div class="flex justify-between items-start mb-4">
+                  <span class="px-2.5 py-1 text-xs font-bold rounded-full ${styles.badge}">
+                    ${cycle.ageBadge}
+                  </span>
+                  
+                  <!-- Out-of-Stock ribbon overlay -->
+                  ${isOutOfStock ? `
+                    <div class="ribbon-wrapper absolute -top-12 -right-12">
+                      <div class="ribbon-sold-out">SOLD OUT</div>
+                    </div>
+                  ` : `
+                    <span class="text-xs select-none bg-slate-100 text-slate-500 font-bold px-2 py-0.5 rounded border border-slate-200">
+                      ID: ${cycle.id}
+                    </span>
+                  `}
+                </div>
+
+                <!-- Product Title -->
+                <h4 class="font-sans font-bold text-xl text-slate-900 leading-tight">${cycle.name}</h4>
+              </div>
+
+              <!-- Cycle Graphic (Stylised SVG illustration or Image) -->
+              <div class="py-6 flex items-center justify-center relative">
+                ${cycle.image 
+                  ? `<img class="w-auto h-48 mx-auto object-contain filter drop-shadow-[0_4px_6px_rgba(0,0,0,0.1)]" src="${cycle.image}" alt="${cycle.name}" />`
+                  : getBicycleSvg(cycle.ageGroup)}
+                
+                <!-- If out of stock, render styled overlay and greyout -->
+                ${isOutOfStock ? `<div class="sold-out-overlay"></div>` : ''}
+              </div>
+
+              <!-- Cycle Specs & Technical Details -->
+              <div class="border-t border-slate-100 pt-4 mt-auto">
+                <div class="grid grid-cols-2 gap-2 text-center text-[10px] sm:text-xs font-bold text-slate-500 mb-5">
+                  <div class="flex flex-col items-center gap-1.5 p-1 rounded bg-slate-50 border border-slate-100 shadow-inner">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 ${styles.text}"></i>
+                    <span class="truncate w-full text-center">${cycle.parts.frame.split(' ')[0]}</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 p-1 rounded bg-slate-50 border border-slate-100 shadow-inner">
+                    <i data-lucide="disc" class="w-3.5 h-3.5 ${styles.text}"></i>
+                    <span class="truncate w-full text-center">${cycle.parts.brake.split(' ')[0]}</span>
+                  </div>
+                </div>
+
+                <!-- Pricing Block & Call to Action -->
+                <div class="flex items-center justify-between mt-2 pt-2 border-t border-dashed border-slate-200">
+                  <div class="flex flex-col">
+                    <span class="text-xs text-slate-400 line-through">₹${cycle.originalPrice.toLocaleString('en-IN')}</span>
+                    <span class="text-lg md:text-xl font-extrabold text-coral font-sans leading-none">₹${discPrice.toLocaleString('en-IN')}</span>
+                  </div>
+                  
+                  <button 
+                    onclick="toggleWishlist(${cycle.id}, event); event.stopPropagation();"
+                    class="${wishlist.some(item => item.id === cycle.id) ? 'w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-200 cursor-pointer bg-red-50 border-red-200 text-red-500 shadow-sm' : 'w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-200 cursor-pointer bg-slate-50 border-slate-200 text-slate-400 hover:text-slate-600 hover:bg-slate-100'}"
+                    id="wishlist-btn-${cycle.id}"
+                  >
+                    <i data-lucide="heart" class="w-5 h-5 ${wishlist.some(item => item.id === cycle.id) ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+    };
+
+    // Populate Home Age sections on load (Takes specific curated rows)
+    const populateHomeGrids = () => {
+      // Ages 4-6 container matches 1, 2, 3
+      const grid46 = document.getElementById("home-grid-4-6");
+      const list46 = cyclesData.filter(c => c.id <= 3);
+      grid46.innerHTML = list46.map(item => createCardHtml(item)).join('');
+
+      // Ages 8-12 container matches 5, 6, 7
+      const grid812 = document.getElementById("home-grid-8-12");
+      const list812 = cyclesData.filter(c => c.id === 5 || c.id === 6 || c.id === 7);
+      grid812.innerHTML = list812.map(item => createCardHtml(item)).join('');
+
+      // Ages 14-18 container matches 11, 12, 13
+      const grid1418 = document.getElementById("home-grid-14-18");
+      const list1418 = cyclesData.filter(c => c.id === 11 || c.id === 12 || c.id === 13);
+      grid1418.innerHTML = list1418.map(item => createCardHtml(item)).join('');
+    };
+
+    // Filter Catalogue dynamically via JavaScript
+    const filterCatalogue = (category) => {
+      const container = document.getElementById("catalogue-grid-container");
+
+      // Filter elements
+      const filteredList = category === "all"
+        ? cyclesData
+        : cyclesData.filter(c => c.ageGroup === category);
+
+      // Toggle filter active highlight styles
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("bg-slate-900", "text-white", "shadow-inner");
+        btn.classList.add("text-slate-600", "hover:bg-slate-100");
+      });
+
+      const activeBtn = document.getElementById(`filter-btn-${category}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-slate-900", "text-white", "shadow-inner");
+        activeBtn.classList.remove("text-slate-600", "hover:bg-slate-100");
+      }
+
+      // Apply HTML and trigger fade in and lucide trigger
+      container.classList.add("opacity-0", "transition-all", "duration-300");
+
+      setTimeout(() => {
+        container.innerHTML = filteredList.map(item => createCardHtml(item, true)).join('');
+        container.classList.remove("opacity-0");
+        lucide.createIcons(); // Refresh icons inside added cards
+
+        // Re-trigger cards tilt effect calculations or listeners if any
+        enableCardTiltInteraction();
+      }, 300);
+    };
+
+    // Smooth custom 3D card tilt calculated using mouse events
+    const enableCardTiltInteraction = () => {
+      // Disabling JS 3D tilt in favor of smoother hardware-accelerated CSS hover transitions
+    };
+
+    // Setup scroll header spy & shrink class addition
+    const enableNavScrollingState = () => {
+      const nav = document.getElementById("navbar");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 80) {
+          nav.classList.add("nav-shrink");
+        } else {
+          nav.classList.remove("nav-shrink");
+        }
+      });
+    };
+
+    // Mobile Draw Toggle
+    const enableMobileMenuDrawer = () => {
+      const btn = document.getElementById("mobile-menu-btn");
+      const drawer = document.getElementById("mobile-drawer");
+
+      btn.addEventListener("click", () => {
+        drawer.classList.toggle("hidden");
+        drawer.classList.toggle("flex");
+      });
+
+      // Close drawer when link clicks
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+          drawer.classList.add("hidden");
+          drawer.classList.remove("flex");
+        });
+      });
+    };
+
+    // Scroll Reveal triggers
+    const enableScrollReveal = () => {
+      const revealItems = document.querySelectorAll('.reveal-item');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      revealItems.forEach(item => {
+        revealObserver.observe(item);
+      });
+    };
+
+    // Animated counters logic for Stats
+    const enableCountingStats = () => {
+      const countSection = document.getElementById("about");
+
+      const runCounter = () => {
+        const counters = document.querySelectorAll(".animate-counter");
+        const stepSpeed = 100; // Counter animation speed coefficient
+
+        counters.forEach(counter => {
+          const target = +counter.getAttribute("data-target");
+          const updateCount = () => {
+            const current = +counter.innerText;
+            const stepInc = Math.ceil(target / stepSpeed);
+
+            if (current < target) {
+              counter.innerText = current + stepInc;
+              setTimeout(updateCount, 25);
+            } else {
+              counter.innerText = target + "+";
+            }
+          };
+          updateCount();
+        });
+      };
+
+      let counterAnimated = false;
+      const countObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !counterAnimated) {
+            runCounter();
+            counterAnimated = true;
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      if (countSection) {
+        countObserver.observe(countSection);
+      }
+    };
+
+    // Set Active state menu highlight on scrolling
+    const enableScrollActiveLinkHighlight = () => {
+      const sections = document.querySelectorAll("section, header");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      window.addEventListener("scroll", () => {
+        let activeSectionId = "home";
+
+        sections.forEach(section => {
+          const top = section.offsetTop - 120;
+          const bottom = top + section.offsetHeight;
+          const scroll = window.scrollY;
+
+          if (scroll >= top && scroll < bottom) {
+            activeSectionId = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove("text-coral", "font-bold");
+          const href = link.getAttribute("href");
+          if (href === `#${activeSectionId}`) {
+            link.classList.add("text-coral", "font-bold");
+          }
+        });
+      });
+    };
+
+    // Run on DOM Ready
+    window.addEventListener("DOMContentLoaded", () => {
+      populateHomeGrids();
+      filterCatalogue("all"); // Populate catalogue on startup
+
+      // Initialize wishlist UI badge
+      updateWishlistUI();
+
+      // Initialise all custom scroll effects and interactions
+      enableNavScrollingState();
+      enableMobileMenuDrawer();
+      enableScrollReveal();
+      enableCountingStats();
+      enableScrollActiveLinkHighlight();
+
+      // Initialise Lucide icons
+      lucide.createIcons();
+    });
+  </script>
+</body>
+
+</html>

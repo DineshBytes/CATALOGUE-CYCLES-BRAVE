@@ -1,0 +1,6 @@
+{
+  "name": "D & R Cycle Store",
+  "description": "Skeuomorphic, 3D, and minimal colorful landing page and interactive catalogue for D & R Cycle Store in Thiruvananthapuram, Kerala.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

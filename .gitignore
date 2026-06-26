@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+build/
+dist/
+
+# Test coverage
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment files
+.env*
+!.env.example
+
+# Python scripts (dev only)
+scratch/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# AI Studio config (dev only)
+assets/.aistudio/
+
+# Temporary files
+*.tmp
+*.temp
